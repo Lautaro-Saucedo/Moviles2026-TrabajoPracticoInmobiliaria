@@ -62,7 +62,9 @@
                     android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textEmailAddress" />
+                    android:inputType="textEmailAddress"
+                    android:autofillHints="luisprofessor@gmail.com"
+                    android:text="luisprofessor@gmail.com" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -90,7 +92,8 @@
                     android:id="@+id/etClave"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword" />
+                    android:inputType="textPassword"
+                    android:text="DEEKQW"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton

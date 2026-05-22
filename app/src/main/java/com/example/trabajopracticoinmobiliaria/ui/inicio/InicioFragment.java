@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.trabajopracticoinmobiliaria.databinding.FragmentInicioBinding;
+import com.google.android.gms.maps.SupportMapFragment;
 
 public class InicioFragment extends Fragment {
 
@@ -26,14 +27,15 @@ public class InicioFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         b = FragmentInicioBinding.inflate(inflater,container,false);
+        vm = new ViewModelProvider(this).get(InicioViewModel.class);
+        vm.getMapa().observe(getViewLifecycleOwner(),mapa->{
+            ((SupportMapFragment) b.mapa.getFragment())
+                    .getMapAsync(mapa);
+        });
+        vm.cargarMapa();
+
         return b.getRoot();
     }
 
-    @Override
-    public void onViewCreated(@NonNull View view, Bundle savedInstanceState){
-        super.onViewCreated(view,savedInstanceState);
-        vm = new ViewModelProvider(this).get(InicioViewModel.class);
-        // TODO: Use the ViewModel
-    }
 
 }

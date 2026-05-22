@@ -14,12 +14,23 @@
         android:id="@+id/nav_perfil"
         android:name="com.example.trabajopracticoinmobiliaria.ui.perfil.PerfilFragment"
         android:label="@string/menu_perfil"
-        tools:layout="@layout/fragment_perfil" />
+        tools:layout="@layout/fragment_perfil" >
+        <action
+            android:id="@+id/action_nav_perfil_to_nav_perfil_editar"
+            app:destination="@id/nav_perfil_editar" />
+        <action
+            android:id="@+id/action_nav_perfil_to_nav_perfil_editar_contrasenia"
+            app:destination="@id/nav_perfil_editar_contrasenia" />
+    </fragment>
     <fragment
         android:id="@+id/nav_inmuebles"
         android:name="com.example.trabajopracticoinmobiliaria.ui.inmuebles.InmueblesFragment"
         android:label="@string/menu_inmuebles"
-        tools:layout="@layout/fragment_inmuebles" />
+        tools:layout="@layout/fragment_inmuebles" >
+        <action
+            android:id="@+id/action_nav_inmuebles_to_nav_inmuebles_agregar"
+            app:destination="@id/nav_inmuebles_agregar" />
+    </fragment>
     <fragment
         android:id="@+id/nav_inquilinos"
         android:name="com.example.trabajopracticoinmobiliaria.ui.inquilinos.InquilinosFragment"
@@ -30,5 +41,32 @@
         android:name="com.example.trabajopracticoinmobiliaria.ui.contratos.ContratosFragment"
         android:label="@string/menu_contratos"
         tools:layout="@layout/fragment_contratos" />
+    <fragment
+        android:id="@+id/nav_perfil_editar"
+        android:name="com.example.trabajopracticoinmobiliaria.ui.perfileditar.PerfilEditarFragment"
+        android:label="@string/menu_perfil_editar"
+        tools:layout="@layout/fragment_perfil_editar" >
+        <action
+            android:id="@+id/action_nav_perfil_editar_to_nav_perfil"
+            app:destination="@id/nav_perfil" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_perfil_editar_contrasenia"
+        android:name="com.example.trabajopracticoinmobiliaria.ui.perfileditarcontrasenia.PerfilEditarContraseniaFragment"
+        android:label="@string/menu_perfil_editar_contrasenia"
+        tools:layout="@layout/fragment_perfil_editar_contrasenia" >
+        <action
+            android:id="@+id/action_nav_perfil_editar_contrasenia_to_nav_perfil"
+            app:destination="@id/nav_perfil" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_inmuebles_agregar"
+        android:name="com.example.trabajopracticoinmobiliaria.ui.inmueblesagregar.InmueblesAgregarFragment"
+        android:label="@string/menu_perfil_inmuebles_agregar"
+        tools:layout="@layout/fragment_inmuebles_agregar" >
+        <action
+            android:id="@+id/action_nav_inmuebles_agregar_to_nav_inmuebles"
+            app:destination="@id/nav_inmuebles" />
+    </fragment>
 
 </navigation>

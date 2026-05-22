@@ -41,7 +41,7 @@ public class PerfilViewModel extends AndroidViewModel {
             public void onResponse(Call<Propietario> call, Response<Propietario> response) {
                 if(response.isSuccessful()){
                     Propietario p = response.body();
-                    mPropietario.setValue(p);
+                    mPropietario.postValue(p);
                 } else {
                     Log.d("ERROR", "codigo: " + response.code());
                     Log.d("ERROR", "mensaje: " + response.message());

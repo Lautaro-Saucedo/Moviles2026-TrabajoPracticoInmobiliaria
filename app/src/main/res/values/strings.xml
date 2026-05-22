@@ -19,8 +19,12 @@
     </string>
     <string name="menu_inicio">Ubicación</string>
     <string name="menu_perfil">Perfil</string>
+    <string name="menu_perfil_editar">Editar Perfil</string>
     <string name="menu_inmuebles">Inmuebles</string>
     <string name="menu_inquilinos">Inquilinos</string>
     <string name="menu_contratos">Contratos</string>
     <string name="menu_salir">Salir</string>
+    <string name="menu_perfil_editar_contrasenia">Cambiar Contraseña</string>
+    <string name="menu_perfil_inmuebles_agregar">Agregar Inmueble</string>
+
 </resources>

@@ -49,6 +49,8 @@ dependencies {
     implementation(libs.converter.gson)
     implementation(libs.activity)
     implementation(libs.legacy.support.v4)
+    implementation(libs.play.services.maps)
+    implementation(libs.glide)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
