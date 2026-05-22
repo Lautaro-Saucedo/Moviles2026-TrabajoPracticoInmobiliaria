@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
 }
-
+val mapsApiKey = project.findProperty("MAPS_API_KEY") as String? ?: ""
 android {
     namespace = "com.example.trabajopracticoinmobiliaria"
     compileSdk {
@@ -14,7 +14,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
