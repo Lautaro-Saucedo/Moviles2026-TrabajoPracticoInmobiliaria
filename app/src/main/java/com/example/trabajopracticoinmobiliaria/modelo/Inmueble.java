@@ -93,7 +93,7 @@ public class Inmueble implements Serializable {
         this.imagen = imagen;
     }
 
-    public boolean isDisponible() {
+    public boolean getDisponible() {
         return disponible;
     }
 

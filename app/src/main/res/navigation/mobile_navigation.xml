@@ -30,6 +30,9 @@
         <action
             android:id="@+id/action_nav_inmuebles_to_nav_inmuebles_agregar"
             app:destination="@id/nav_inmuebles_agregar" />
+        <action
+            android:id="@+id/action_nav_inmuebles_to_nav_inmuebles_detalle"
+            app:destination="@id/nav_inmuebles_detalle" />
     </fragment>
     <fragment
         android:id="@+id/nav_inquilinos"
@@ -66,6 +69,15 @@
         tools:layout="@layout/fragment_inmuebles_agregar" >
         <action
             android:id="@+id/action_nav_inmuebles_agregar_to_nav_inmuebles"
+            app:destination="@id/nav_inmuebles" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_inmuebles_detalle"
+        android:name="com.example.trabajopracticoinmobiliaria.ui.inmueblesdetalle.InmueblesDetalleFragment"
+        android:label="@string/menu_perfil_inmuebles_detalle"
+        tools:layout="@layout/fragment_inmuebles_detalle" >
+        <action
+            android:id="@+id/action_nav_inmuebles_detalle_to_nav_inmuebles"
             app:destination="@id/nav_inmuebles" />
     </fragment>
 

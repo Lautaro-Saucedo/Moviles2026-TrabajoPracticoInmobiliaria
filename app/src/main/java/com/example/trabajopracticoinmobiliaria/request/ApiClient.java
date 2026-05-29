@@ -56,6 +56,9 @@ public class ApiClient {
         @GET("api/inmuebles")
         Call<List<Inmueble>> getInmuebles(@Header("Authorization") String token);
 
+        @PUT("api/inmuebles/actualizar")
+        Call<Inmueble> cambiarDisponibilidad(@Header("Authorization") String token, @Body Inmueble inmueble);
+
         @Multipart
         @POST("api/Inmuebles/cargar")
         Call<Inmueble> cargarInmueble(@Header("Authorization") String token,

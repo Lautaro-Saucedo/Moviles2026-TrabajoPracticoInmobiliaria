@@ -34,7 +34,8 @@ public class InmueblesFragment extends Fragment {
         vm.getLista().observe(getViewLifecycleOwner(),lista->{
             AdapterInmueble adapter = new AdapterInmueble(lista);
             b.rvLista.setAdapter(adapter);
-            b.rvLista.setLayoutManager(new GridLayoutManager(getContext(),1, LinearLayoutManager.VERTICAL,false));
+            GridLayoutManager glm = new GridLayoutManager(getContext(), 1, LinearLayoutManager.VERTICAL, false);
+            b.rvLista.setLayoutManager(glm);
         });
         b.fab.setOnClickListener(view->{
             NavController nav = Navigation.findNavController(view);

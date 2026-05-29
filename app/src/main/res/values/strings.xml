@@ -26,5 +26,5 @@
     <string name="menu_salir">Salir</string>
     <string name="menu_perfil_editar_contrasenia">Cambiar Contraseña</string>
     <string name="menu_perfil_inmuebles_agregar">Agregar Inmueble</string>
-
+    <string name="menu_perfil_inmuebles_detalle">Detalles</string>
 </resources>
