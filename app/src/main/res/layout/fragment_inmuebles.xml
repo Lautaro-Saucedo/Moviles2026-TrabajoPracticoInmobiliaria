@@ -21,14 +21,30 @@
         tools:listitem="@layout/card_inmueble" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:id="@+id/fabAgregar"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:layout_margin="16dp"
         android:backgroundTint="@color/design_default_color_primary"
         android:src="@drawable/outline_add_home_24"
+        android:tint="@color/white"
+        app:layout_constraintBottom_toTopOf="@id/fabOrdenar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:rippleColor="@color/white" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabOrdenar"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_margin="16dp"
+        android:backgroundTint="@color/design_default_color_primary"
+        android:src="@drawable/outline_sort_24"
+        android:tint="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:rippleColor="@color/white" />
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

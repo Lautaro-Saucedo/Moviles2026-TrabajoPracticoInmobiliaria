@@ -3,13 +3,13 @@ package com.example.trabajopracticoinmobiliaria.modelo;
 import java.io.Serializable;
 
 public class Propietario implements Serializable {
-    private int id;
+    private int idPropietario;
     private String nombre,apellido,dni,telefono,email,clave;
 
     public Propietario() {}
 
     public Propietario(int id, String nombre, String apellido, String dni, String telefono, String email, String clave) {
-        this.id = id;
+        this.idPropietario = id;
         this.nombre = nombre;
         this.apellido = apellido;
         this.dni = dni;
@@ -18,12 +18,12 @@ public class Propietario implements Serializable {
         this.clave = clave;
     }
 
-    public int getId() {
-        return id;
+    public int getIdPropietario() {
+        return idPropietario;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setIdPropietario(int idPropietario) {
+        this.idPropietario = idPropietario;
     }
 
     public String getNombre() {

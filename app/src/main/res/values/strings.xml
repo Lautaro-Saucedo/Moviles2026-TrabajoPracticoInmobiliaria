@@ -26,5 +26,8 @@
     <string name="menu_salir">Salir</string>
     <string name="menu_perfil_editar_contrasenia">Cambiar Contraseña</string>
     <string name="menu_perfil_inmuebles_agregar">Agregar Inmueble</string>
-    <string name="menu_perfil_inmuebles_detalle">Detalles</string>
+    <string name="menu_perfil_inmuebles_detalle">Detalles Del Inmueble</string>
+    <string name="menu_inquilinos_detalle">Detalles Del Inquilino</string>
+    <string name="menu_contratos_detalle">Detalles Del Contrato</string>
+    <string name="menu_pagos">Pagos</string>
 </resources>

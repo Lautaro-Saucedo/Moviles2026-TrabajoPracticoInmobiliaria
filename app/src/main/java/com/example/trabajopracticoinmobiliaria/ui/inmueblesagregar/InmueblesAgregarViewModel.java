@@ -16,12 +16,14 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.trabajopracticoinmobiliaria.modelo.HandlerErrores;
 import com.example.trabajopracticoinmobiliaria.modelo.Inmueble;
 import com.example.trabajopracticoinmobiliaria.request.ApiClient;
 import com.google.gson.Gson;
 
 import java.io.ByteArrayOutputStream;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 
 import okhttp3.MediaType;
@@ -36,20 +38,8 @@ public class InmueblesAgregarViewModel extends AndroidViewModel {
     public InmueblesAgregarViewModel(@NonNull Application application) {
         super(application);
     }
-    /*
-    public void recibirFoto(ActivityResult resultado) {
-        if (resultado.getResultCode() == RESULT_OK) {
-            Intent data = resultado.getData();
-            Uri uri = data.getData();
-            Log.d("salada", uri.toString());
-            mUri.setValue(uri);
-        }
-    }
-    */
-
     public void recibirFoto(Uri uri) {
         if (uri!=null) {
-            Log.d("salada", uri.toString());
             mUri.setValue(uri);
         }
     }
@@ -62,20 +52,27 @@ public class InmueblesAgregarViewModel extends AndroidViewModel {
     public void cargarInmueble(String direccion,String uso,String tipo,
                                String ambientes,String superficie,String valor){
         try {
-            if(!direccion.isEmpty()||!uso.isEmpty()||!tipo.isEmpty()||!ambientes.isEmpty()
-                    ||!superficie.isEmpty()||!valor.isEmpty()){
+            if(!direccion.isEmpty()&&!uso.isEmpty()&&!tipo.isEmpty()&&!ambientes.isEmpty()
+                    &&!superficie.isEmpty()&&!valor.isEmpty()){
+                int iAmbientes = Integer.parseInt(ambientes);
+                int iSuperficie = Integer.parseInt(superficie);
+                double dValor = Double.parseDouble(valor);
+                if(iAmbientes<=0 || iSuperficie<=0 || dValor<=0){
+                    Toast.makeText(getApplication(), "Superficie,ambientes y valor deben ser mayor a 0", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                byte[] imagen = transformarImagen();
+                if (imagen.length==0){
+                    return;
+                }
                 Inmueble i = new Inmueble();
                 i.setDireccion(direccion);
                 i.setUso(uso);
                 i.setTipo(tipo);
-                i.setAmbientes(Integer.parseInt(ambientes));
-                i.setSuperficie(Integer.parseInt(superficie));
-                i.setValor(Double.parseDouble(valor));
-                byte[] imagen = transformarImagen();
-                if (imagen.length==0){
-                    Toast.makeText(getApplication(), "Debe ingresar imagen", Toast.LENGTH_LONG).show();
-                    return;
-                }
+                i.setAmbientes(iAmbientes);
+                i.setSuperficie(iSuperficie);
+                i.setValor(dValor);
+
                 String inmuebleJson = new Gson().toJson(i);
                 RequestBody inmuebleBody = RequestBody.create(MediaType.parse("application/json; charset=utf-8"), inmuebleJson);
                 RequestBody requestFile = RequestBody.create(MediaType.parse("image/jpeg"), imagen);
@@ -88,15 +85,12 @@ public class InmueblesAgregarViewModel extends AndroidViewModel {
                         if (response.isSuccessful()){
                             Toast.makeText(getApplication(), "Inmueble guardado correctamente", Toast.LENGTH_LONG).show();
                         } else {
-                            Toast.makeText(getApplication(), "Error al cargar inmueble", Toast.LENGTH_LONG).show();
-                            Log.d("ERROR", "codigo: " + response.code());
-                            Log.d("ERROR", "mensaje: " + response.message());
-                            Log.d("ERROR", "body: " + response.errorBody().toString());
+                            Toast.makeText(getApplication(), HandlerErrores.manejarError(response), Toast.LENGTH_LONG).show();
                         }
                     }
                     @Override
                     public void onFailure(Call<Inmueble> call, Throwable t) {
-                        Toast.makeText(getApplication(), "On failure", Toast.LENGTH_LONG).show();
+                        Toast.makeText(getApplication(), HandlerErrores.manejarOnFailure(t), Toast.LENGTH_LONG).show();
                     }
                 });
             } else {
@@ -107,16 +101,19 @@ public class InmueblesAgregarViewModel extends AndroidViewModel {
         }
     }
     private byte[] transformarImagen(){
-        try {
-            Uri uri = mUri.getValue();
-            InputStream inputStream = getApplication().getContentResolver().openInputStream(uri);
+        Uri uri = mUri.getValue();
+        if(uri==null){
+            Toast.makeText(getApplication(), "Seleccione una imagen.", Toast.LENGTH_LONG).show();
+            return new byte[]{};
+        }
+        try (InputStream inputStream = getApplication().getContentResolver().openInputStream(uri)){
             Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
             return byteArrayOutputStream.toByteArray();
-        } catch (FileNotFoundException ex) {
-            Toast.makeText(getApplication(), "Debe ingresar una foto", Toast.LENGTH_LONG).show();
-            return new byte[]{};
+        } catch (IOException e) {
+            Toast.makeText(getApplication(),"Error al leer la imagen.", Toast.LENGTH_LONG).show();
+            return new byte[0];
         }
     }
 }

@@ -5,12 +5,14 @@ import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 
+import com.example.trabajopracticoinmobiliaria.modelo.HandlerErrores;
 import com.example.trabajopracticoinmobiliaria.request.ApiClient;
+
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -34,14 +36,32 @@ public class LoginActivityViewModel extends AndroidViewModel {
                     Intent i = new Intent(context, MainActivity.class);
                     i.addFlags(FLAG_ACTIVITY_NEW_TASK);
                     context.startActivity(i);
-                } else {
-                    Log.d("onResponse", "onResponse: "+response.errorBody().toString());
+                }  else {
+                    Toast.makeText(getApplication(), HandlerErrores.manejarError(response), Toast.LENGTH_LONG).show();
                 }
             }
-
             @Override
             public void onFailure(Call<String> call, Throwable t) {
+                Toast.makeText(getApplication(), HandlerErrores.manejarOnFailure(t), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
 
+    public void resetear() {
+        ApiClient.ServicioInmobiliaria si = ApiClient.getServicio();
+        Call<Void> call = si.resetear();
+        call.enqueue(new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                if(response.isSuccessful()){
+                    Toast.makeText(getApplication(), "Contraseña reseteada con exito", Toast.LENGTH_LONG).show();
+                }  else {
+                    Toast.makeText(getApplication(), HandlerErrores.manejarError(response), Toast.LENGTH_LONG).show();
+                }
+            }
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                Toast.makeText(getApplication(), HandlerErrores.manejarOnFailure(t), Toast.LENGTH_LONG).show();
             }
         });
     }

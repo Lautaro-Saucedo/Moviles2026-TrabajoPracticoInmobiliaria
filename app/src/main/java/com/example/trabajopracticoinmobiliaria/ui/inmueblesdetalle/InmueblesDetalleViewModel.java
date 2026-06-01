@@ -3,6 +3,7 @@ package com.example.trabajopracticoinmobiliaria.ui.inmueblesdetalle;
 import android.app.Application;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -10,6 +11,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.trabajopracticoinmobiliaria.R;
+import com.example.trabajopracticoinmobiliaria.modelo.HandlerErrores;
 import com.example.trabajopracticoinmobiliaria.modelo.Inmueble;
 import com.example.trabajopracticoinmobiliaria.request.ApiClient;
 
@@ -75,15 +77,12 @@ public class InmueblesDetalleViewModel extends AndroidViewModel {
                     mInmueble.postValue(response.body());
                     setDisponible(response.body().getDisponible());
                 } else {
-                    Log.d("ERROR", "codigo: " + response.code());
-                    Log.d("ERROR", "mensaje: " + response.message());
-                    Log.d("ERROR", "body: " + response.errorBody().toString());
+                    Toast.makeText(getApplication(), HandlerErrores.manejarError(response), Toast.LENGTH_LONG).show();
                 }
             }
-
             @Override
             public void onFailure(Call<Inmueble> call, Throwable t) {
-                Log.d("onFailure", "onFailure: ");
+                Toast.makeText(getApplication(), HandlerErrores.manejarOnFailure(t), Toast.LENGTH_LONG).show();
             }
         });
     }

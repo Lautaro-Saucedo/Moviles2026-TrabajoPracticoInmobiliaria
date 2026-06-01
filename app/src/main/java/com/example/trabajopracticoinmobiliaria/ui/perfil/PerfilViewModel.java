@@ -2,6 +2,7 @@ package com.example.trabajopracticoinmobiliaria.ui.perfil;
 
 import android.app.Application;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -9,6 +10,8 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.trabajopracticoinmobiliaria.modelo.HandlerErrores;
+import com.example.trabajopracticoinmobiliaria.modelo.Inmueble;
 import com.example.trabajopracticoinmobiliaria.modelo.Propietario;
 import com.example.trabajopracticoinmobiliaria.request.ApiClient;
 
@@ -43,15 +46,12 @@ public class PerfilViewModel extends AndroidViewModel {
                     Propietario p = response.body();
                     mPropietario.postValue(p);
                 } else {
-                    Log.d("ERROR", "codigo: " + response.code());
-                    Log.d("ERROR", "mensaje: " + response.message());
-                    Log.d("ERROR", "body: " + response.errorBody().toString());
+                    Toast.makeText(getApplication(), HandlerErrores.manejarError(response), Toast.LENGTH_LONG).show();
                 }
             }
-
             @Override
             public void onFailure(Call<Propietario> call, Throwable t) {
-
+                Toast.makeText(getApplication(), HandlerErrores.manejarOnFailure(t), Toast.LENGTH_LONG).show();
             }
         });
 

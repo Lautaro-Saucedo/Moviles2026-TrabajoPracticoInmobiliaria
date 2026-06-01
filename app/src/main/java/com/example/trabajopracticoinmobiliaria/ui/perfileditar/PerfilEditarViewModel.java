@@ -11,6 +11,8 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.trabajopracticoinmobiliaria.modelo.HandlerErrores;
+import com.example.trabajopracticoinmobiliaria.modelo.Inmueble;
 import com.example.trabajopracticoinmobiliaria.modelo.Propietario;
 import com.example.trabajopracticoinmobiliaria.request.ApiClient;
 
@@ -37,7 +39,10 @@ public class PerfilEditarViewModel extends AndroidViewModel {
     }
 
     public void actualizarPropietario(String nombre, String apellido, String dni, String telefono, String email){
-        //validar
+        if(nombre.isEmpty() || apellido.isEmpty() || dni.isEmpty() || telefono.isEmpty() || email.isEmpty()){
+            Toast.makeText(getApplication(), "Complete todos los campos.", Toast.LENGTH_LONG).show();
+            return;
+        }
         Propietario p = mPropietario.getValue();
         p.setNombre(nombre);
         p.setApellido(apellido);
@@ -56,16 +61,12 @@ public class PerfilEditarViewModel extends AndroidViewModel {
                     mPropietario.postValue(nuevo);
                     Toast.makeText(getApplication(), "Actualizacion exitosa", Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(getApplication(), "Error", Toast.LENGTH_LONG).show();
-                    Log.d("ERROR", "codigo: " + response.code());
-                    Log.d("ERROR", "mensaje: " + response.message());
-                    Log.d("ERROR", "body: " + response.errorBody().toString());
+                    Toast.makeText(getApplication(), HandlerErrores.manejarError(response), Toast.LENGTH_LONG).show();
                 }
             }
-
             @Override
             public void onFailure(Call<Propietario> call, Throwable t) {
-                Toast.makeText(getApplication(), "on failure", Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplication(), HandlerErrores.manejarOnFailure(t), Toast.LENGTH_LONG).show();
             }
         });
     }

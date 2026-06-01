@@ -38,12 +38,20 @@
         android:id="@+id/nav_inquilinos"
         android:name="com.example.trabajopracticoinmobiliaria.ui.inquilinos.InquilinosFragment"
         android:label="@string/menu_inquilinos"
-        tools:layout="@layout/fragment_inquilinos" />
+        tools:layout="@layout/fragment_inquilinos" >
+        <action
+            android:id="@+id/action_nav_inquilinos_to_nav_inquilinos_detalle"
+            app:destination="@id/nav_inquilinos_detalle" />
+    </fragment>
     <fragment
         android:id="@+id/nav_contratos"
         android:name="com.example.trabajopracticoinmobiliaria.ui.contratos.ContratosFragment"
         android:label="@string/menu_contratos"
-        tools:layout="@layout/fragment_contratos" />
+        tools:layout="@layout/fragment_contratos" >
+        <action
+            android:id="@+id/action_nav_contratos_to_nav_contratos_detalle"
+            app:destination="@id/nav_contratos_detalle" />
+    </fragment>
     <fragment
         android:id="@+id/nav_perfil_editar"
         android:name="com.example.trabajopracticoinmobiliaria.ui.perfileditar.PerfilEditarFragment"
@@ -79,6 +87,36 @@
         <action
             android:id="@+id/action_nav_inmuebles_detalle_to_nav_inmuebles"
             app:destination="@id/nav_inmuebles" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_inquilinos_detalle"
+        android:name="com.example.trabajopracticoinmobiliaria.ui.inquilinosdetalle.InquilinosDetalleFragment"
+        android:label="@string/menu_inquilinos_detalle"
+        tools:layout="@layout/fragment_inquilinos_detalle" >
+        <action
+            android:id="@+id/action_nav_inquilinos_detalle_to_nav_inquilinos"
+            app:destination="@id/nav_inquilinos" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_contratos_detalle"
+        android:name="com.example.trabajopracticoinmobiliaria.ui.contratosdetalle.ContratosDetalleFragment"
+        android:label="@string/menu_contratos_detalle"
+        tools:layout="@layout/fragment_contratos_detalle" >
+        <action
+            android:id="@+id/action_nav_contratos_detalle_to_nav_contratos"
+            app:destination="@id/nav_contratos" />
+        <action
+            android:id="@+id/action_nav_contratos_detalle_to_nav_pagos"
+            app:destination="@id/nav_pagos" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_pagos"
+        android:name="com.example.trabajopracticoinmobiliaria.ui.pagos.PagosFragment"
+        android:label="@string/menu_pagos"
+        tools:layout="@layout/fragment_pagos" >
+        <action
+            android:id="@+id/action_nav_pagos_to_nav_contratos_detalle"
+            app:destination="@id/nav_contratos_detalle" />
     </fragment>
 
 </navigation>

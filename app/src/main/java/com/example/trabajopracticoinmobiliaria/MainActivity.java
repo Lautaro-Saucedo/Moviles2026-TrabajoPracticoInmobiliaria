@@ -1,8 +1,16 @@
 package com.example.trabajopracticoinmobiliaria;
 
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.hardware.SensorManager;
+import android.net.Uri;
 import android.os.Bundle;
+import android.widget.Toast;
+
 import com.google.android.material.navigation.NavigationView;
 
+import androidx.core.content.ContextCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
@@ -11,10 +19,13 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.trabajopracticoinmobiliaria.databinding.ActivityMainBinding;
+import com.squareup.seismic.ShakeDetector;
 
 public class MainActivity extends AppCompatActivity {
 
     private AppBarConfiguration mAppBarConfiguration;
+    private ShakeDetector detector;
+    private SensorManager sensores;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,9 +56,31 @@ public class MainActivity extends AppCompatActivity {
             }
             return click;
         });
-
+        llamarAlAgitar();
     }
 
+    private void llamarAlAgitar(){
+        requestPermissions(new String[]{Manifest.permission.CALL_PHONE},1);
+        sensores = (SensorManager) getSystemService(SENSOR_SERVICE);
+        detector = new ShakeDetector(() -> {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) {
+                Intent intent = new Intent(Intent.ACTION_CALL, Uri.parse("tel:123456789"));
+                startActivity(intent);
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        detector.start(sensores);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        detector.stop();
+    }
 
     @Override
     public boolean onSupportNavigateUp() {

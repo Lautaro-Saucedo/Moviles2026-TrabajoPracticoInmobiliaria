@@ -23,17 +23,11 @@ public class PerfilFragment extends Fragment {
 
     private PerfilViewModel vm;
     private FragmentPerfilBinding b;
-
-    public static PerfilFragment newInstance() {
-        return new PerfilFragment();
-    }
-
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         b = FragmentPerfilBinding.inflate(inflater,container,false);
         return b.getRoot();
     }
-
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState){
         super.onViewCreated(view,savedInstanceState);

@@ -10,6 +10,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.trabajopracticoinmobiliaria.modelo.HandlerErrores;
 import com.example.trabajopracticoinmobiliaria.modelo.Inmueble;
 import com.example.trabajopracticoinmobiliaria.request.ApiClient;
 
@@ -21,6 +22,7 @@ import retrofit2.Response;
 
 public class InmueblesViewModel extends AndroidViewModel {
     private MutableLiveData<List<Inmueble>> lista;
+    private List<Inmueble> listaOriginal;
     public InmueblesViewModel(@NonNull Application application) {
         super(application);
     }
@@ -41,19 +43,19 @@ public class InmueblesViewModel extends AndroidViewModel {
             public void onResponse(Call<List<Inmueble>> call, Response<List<Inmueble>> response) {
                 if(response.isSuccessful()){
                     lista.postValue(response.body());
+                    listaOriginal = response.body();
                 } else {
-                    Toast.makeText(getApplication(), "Error recuperando inmuebles", Toast.LENGTH_LONG).show();
-                    Log.d("ERROR", "codigo: " + response.code());
-                    Log.d("ERROR", "mensaje: " + response.message());
-                    Log.d("ERROR", "body: " + response.errorBody().toString());
+                    Toast.makeText(getApplication(), HandlerErrores.manejarError(response), Toast.LENGTH_LONG).show();
                 }
             }
-
             @Override
             public void onFailure(Call<List<Inmueble>> call, Throwable t) {
-                Toast.makeText(getApplication(), "on failure", Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplication(), HandlerErrores.manejarOnFailure(t), Toast.LENGTH_LONG).show();
             }
         });
+    }
+    public void ordenarPorAntiguedad() {
+        lista.setValue(lista.getValue().reversed());
     }
 
 

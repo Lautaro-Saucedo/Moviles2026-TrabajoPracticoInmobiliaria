@@ -52,6 +52,9 @@ public class AdapterInmueble extends RecyclerView.Adapter<AdapterInmueble.ViewHo
         });
     }
 
+    public void setLista(List<Inmueble> lista) {
+        this.lista = lista;
+    }
 
     public static class ViewHolderInmueble extends ViewHolder {
         private CardInmuebleBinding b;

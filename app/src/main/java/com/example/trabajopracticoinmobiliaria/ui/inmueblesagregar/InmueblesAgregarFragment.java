@@ -1,5 +1,8 @@
 package com.example.trabajopracticoinmobiliaria.ui.inmueblesagregar;
 
+import static android.view.View.GONE;
+import static android.view.View.VISIBLE;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -21,9 +24,6 @@ public class InmueblesAgregarFragment extends Fragment {
     private InmueblesAgregarViewModel vm;
     private FragmentInmueblesAgregarBinding b;
     private ActivityResultLauncher<PickVisualMediaRequest> selector;
-    public static InmueblesAgregarFragment newInstance() {
-        return new InmueblesAgregarFragment();
-    }
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -39,9 +39,11 @@ public class InmueblesAgregarFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         b = FragmentInmueblesAgregarBinding.inflate(inflater,container,false);
         vm.getmUri().observe(getViewLifecycleOwner(),uri -> {
+            b.placeholder.setVisibility(GONE);
             b.ivFoto.setImageURI(uri);
+            b.ivFoto.setVisibility(VISIBLE);
         });
-        b.btCargarImagen.setOnClickListener(view->{
+        b.cvSeleccionarImagen.setOnClickListener(view->{
             selector.launch(new PickVisualMediaRequest.Builder()
                     .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                     .build());
@@ -53,7 +55,7 @@ public class InmueblesAgregarFragment extends Fragment {
                 b.etTipo.getText().toString(),
                 b.etAmbientes.getText().toString(),
                 b.etSuperficie.getText().toString(),
-                b.etValor.getText().toString()
+                b.etPrecio.getText().toString()
             );
         });
 
